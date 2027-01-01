@@ -13,12 +13,12 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-assets.js",
     "clean": "node -e \"const fs=require('fs');if(fs.existsSync('build'))fs.rmSync('build',{recursive:true,force:true})\"",
     "prepublishOnly": "npm run security:all && npm run test && npm run clean && npm run build",
     "start": "node build/index.js",
     "dev": "tsx watch src/index.ts --mode http --host 127.0.0.1 --protocol modern",
-    "dev:stdio": "tsc && node build/index.js",
+    "dev:stdio": "npm run build && node build/index.js",
     "dev:watch": "tsc --watch",
     "typecheck": "tsc --noEmit",
     "test": "powershell -ExecutionPolicy Bypass -File test-package.ps1",

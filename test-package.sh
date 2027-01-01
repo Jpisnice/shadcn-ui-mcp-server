@@ -153,6 +153,11 @@ if [[ -f "build/index.js" ]]; then
     fi
 fi
 
+# Test 13: Theme metadata resource works from any working directory
+echo "✅ Testing theme metadata resource..."
+timeout 20 node --test test/theme-metadata.test.mjs
+echo "   Theme metadata resource works!"
+
 echo ""
 echo "🎉 All tests passed! Package is ready for publishing."
 echo ""
