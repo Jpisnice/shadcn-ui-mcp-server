@@ -45,7 +45,11 @@ export const validationSchemas = {
 
   // Block schemas
   blockRequest: Joi.object({
+    // The name goes into GitHub paths and is echoed back in the result and in
+    // errors, so only allow plain names. The message must not repeat the value.
     blockName: Joi.string().required().min(1).max(200)
+      .pattern(/^[A-Za-z0-9][A-Za-z0-9 _-]*$/)
+      .messages({ 'string.pattern.base': 'blockName may only contain letters, numbers, spaces, hyphens and underscores' })
       .description('Name of the block'),
     includeComponents: Joi.boolean().optional()
       .description('Whether to include component files')
