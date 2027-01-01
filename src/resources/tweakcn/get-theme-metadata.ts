@@ -1,16 +1,18 @@
 import fs from 'fs';
-import path from 'path';
 
 export async function handleGetThemeMetadata() {
   try {
-    const metadataPath = path.join(process.cwd(), 'src', 'tools', 'tweakcn', 'assets_function', 'all_41_themes_metadata.json');
-    
+    const metadataPath = new URL(
+      '../../tools/tweakcn/assets_function/all_41_themes_metadata.json',
+      import.meta.url
+    );
+
     if (!fs.existsSync(metadataPath)) {
       throw new Error(`Metadata file not found at ${metadataPath}`);
     }
 
     const content = await fs.promises.readFile(metadataPath, 'utf8');
-    
+
     return {
       content,
       contentType: 'application/json'
